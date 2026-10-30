@@ -72,3 +72,4 @@ karabiner/automatic_backups/
 karabiner/**/.DS_Store
 
 !linux-notify.sh
+!claude
