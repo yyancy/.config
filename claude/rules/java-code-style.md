@@ -9,7 +9,8 @@ Comment and Javadoc rules are in `java-comments.md`.
 
 ## Logging
 
-- Prefix every log with the business action in brackets, e.g. `[创建会话]`. Fall back to the method name. Use the same prefix across one business workflow.
+- Write all log content in English: the prefix, the message text, and parameter names. Keep business terms, class names, and identifiers in their original form.
+- Prefix every log with the business action in English, in brackets and PascalCase, e.g. `[CreateSession]`. Fall back to the method name. Use the same prefix across one business workflow.
 - Log key business steps, decisions, external calls, and exceptions. Avoid meaningless logs such as start, end, success, failed.
 - Include business identifiers (uid, orderId, sessionId, etc.) when available. If the project injects traceId through MDC (e.g. lib-base `MdcLogFilter`), do not add it manually.
 - Use `{}` placeholders, never string concatenation.
@@ -19,8 +20,8 @@ Comment and Javadoc rules are in `java-comments.md`.
 - Never log sensitive data: phone numbers, ID numbers, passwords, tokens, secrets.
 
 ```java
-log.info("[创建会话] 命中已有会话, uid={}, sessionId={}", uid, sessionId);
-log.error("[订单同步] 调用下游失败, orderId={}, request={}", orderId, request, e);
+log.info("[CreateSession] Existing session found, uid={}, sessionId={}", uid, sessionId);
+log.error("[SyncOrder] Downstream call failed, orderId={}, request={}", orderId, request, e);
 ```
 
 ## Code Style
