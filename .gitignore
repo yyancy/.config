@@ -73,3 +73,7 @@ karabiner/**/.DS_Store
 
 !linux-notify.sh
 !claude
+
+!herdr/
+herdr/*
+!herdr/config.toml
