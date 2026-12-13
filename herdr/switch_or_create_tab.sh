@@ -7,7 +7,15 @@ set -euo pipefail
 
 N=${1:?tab number required}
 
-WS_ID="${HERDR_WORKSPACE_ID:-}"
+# Use injected env var if present, otherwise query focused workspace
+if [ -n "${HERDR_WORKSPACE_ID:-}" ]; then
+    WS_ID="$HERDR_WORKSPACE_ID"
+else
+    WS_ID=$(herdr workspace list \
+        | jq -r '.result.workspaces[] | select(.focused==true) | .workspace_id' \
+        | head -1)
+fi
+
 [ -z "$WS_ID" ] && exit 0
 
 TAB_ID=$(herdr tab list --workspace "$WS_ID" \

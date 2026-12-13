@@ -5,10 +5,9 @@
 command -v fzf &>/dev/null || { echo "fzf not found"; sleep 2; exit 1; }
 command -v jq  &>/dev/null || { echo "jq not found";  sleep 2; exit 1; }
 
-# Collect all workspace IDs and labels
 WS_JSON=$(herdr workspace list)
 
-# Build raw data lines: tab_id <TAB> pane_id <TAB> ws_label <TAB> title <TAB> cwd
+# Build lines: tab_id TAB pane_id TAB ws_label TAB title TAB cwd
 LINES=$(echo "$WS_JSON" \
     | jq -r '.result.workspaces[] | .workspace_id + "\t" + (.label // .workspace_id)' \
     | while IFS=$'\t' read -r ws_id ws_label; do
@@ -22,14 +21,15 @@ LINES=$(echo "$WS_JSON" \
 
 [ -z "$LINES" ] && exit 0
 
-CURRENT_TAB="${HERDR_TAB_ID:-}"
-HOME_ESC=$(printf '%s' "$HOME" | sed 's|[[\.*^$()+?{|]|\\&|g')
+# Determine focused tab for marking
+FOCUSED_TAB=$(echo "$WS_JSON" \
+    | jq -r '.result.workspaces[] | select(.focused==true) | .active_tab_id' \
+    | head -1)
 
-# Format for fzf: mark current tab with *, abbreviate $HOME as ~
 DISPLAY=$(echo "$LINES" | awk -F'\t' \
-    -v cur="$CURRENT_TAB" \
+    -v cur="$FOCUSED_TAB" \
     -v home="$HOME" \
-    'BEGIN { printf " %-13s  %-9s  %-8s  %-22s  %s\n",
+    'BEGIN { printf "  %-13s  %-9s  %-8s  %-22s  %s\n",
              "TAB","PANE","WS","TITLE","CWD" }
      {
        mark = ($1 == cur) ? "*" : " "
@@ -48,6 +48,5 @@ SELECTED=$(echo "$DISPLAY" \
 
 [ -z "$SELECTED" ] && exit 0
 
-# Extract tab_id from column 2 of the selected line (after the mark char + space)
 TAB_ID=$(echo "$SELECTED" | awk '{print $2}')
 [ -n "$TAB_ID" ] && herdr tab focus "$TAB_ID"
