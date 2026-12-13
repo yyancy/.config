@@ -5,6 +5,7 @@ name = "dracula"
 
 [ui]
 prompt_new_tab_name = false
+host_cursor = "native"
 
 # Right side of tab bar: workspace label + focused pane cwd
 [[ui.tab_bar_right]]
