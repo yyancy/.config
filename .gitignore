@@ -77,7 +77,10 @@ karabiner/**/.DS_Store
 !herdr/
 herdr/*
 !herdr/config.toml
-!herdr/fzf_panes.sh
-!herdr/move_pane_to_tab.sh
-!herdr/switch_or_create_tab.sh
-!herdr/last_workspace.sh
+# Track all scripts, ignore runtime state files
+!herdr/*.sh
+herdr/*.log
+herdr/*.sock
+herdr/.plugins.lock
+herdr/session.json
+herdr/session-snapshots/
