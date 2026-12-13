@@ -1,4 +1,133 @@
 onboarding = false
 
+[theme]
+name = "dracula"
+
+[ui]
+prompt_new_tab_name = false
+
 [ui.toast]
 delivery = "system"
+
+[keys]
+prefix = "ctrl+a"
+
+# --- config & resize mode ---
+reload_config = "prefix+r"
+resize_mode   = "prefix+shift+r"
+
+# --- pane navigation ---
+# prefix+h/j/k stay at defaults (left/down/up)
+# prefix+l freed for last_pane; right via prefix+right
+focus_pane_right = "prefix+right"
+last_pane        = "prefix+l"
+
+# --- direct pane resize (no resize-mode entry needed) ---
+resize_pane_left  = "prefix+shift+h"
+resize_pane_down  = "prefix+shift+j"
+resize_pane_up    = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+
+# --- splits: minus = top/bottom, v = side-by-side (tmux -  and |) ---
+split_horizontal = "prefix+minus"
+split_vertical   = "prefix+v"
+
+# --- tab switching (tmux: windows) ---
+previous_tab = "prefix+ctrl+h"
+next_tab     = "prefix+ctrl+l"
+
+# --- workspace / session ---
+workspace_picker = "prefix+s"
+new_workspace    = "prefix+ctrl+c"
+goto             = "prefix+ctrl+f"
+
+# --- tilish: alt+1..9 switch / create tab directly ---
+switch_tab = "alt+1..9"
+
+# --- misc ---
+zoom            = "prefix+z"
+close_pane      = "prefix+x"
+edit_scrollback = "prefix+e"
+
+# --- alt+hjkl: direct pane focus (tilish/vim-tmux-navigator style) ---
+[[keys.command]]
+key     = "alt+h"
+type    = "shell"
+command = "herdr pane focus --direction left --current"
+
+[[keys.command]]
+key     = "alt+j"
+type    = "shell"
+command = "herdr pane focus --direction down --current"
+
+[[keys.command]]
+key     = "alt+k"
+type    = "shell"
+command = "herdr pane focus --direction up --current"
+
+[[keys.command]]
+key     = "alt+l"
+type    = "shell"
+command = "herdr pane focus --direction right --current"
+
+# --- lazygit popup ---
+[[keys.command]]
+key     = "prefix+g"
+type    = "popup"
+command = "lazygit"
+width   = "80%"
+height  = "80%"
+
+# --- fzf pane selector ---
+[[keys.command]]
+key     = "prefix+ctrl+p"
+type    = "popup"
+command = "bash ~/.config/herdr/fzf_panes.sh"
+width   = "80%"
+height  = "60%"
+
+# --- alt+shift+1..9: move current pane to tab N (tilish M-S-num) ---
+[[keys.command]]
+key     = "alt+shift+1"
+type    = "shell"
+command = "bash ~/.config/herdr/move_pane_to_tab.sh 1"
+
+[[keys.command]]
+key     = "alt+shift+2"
+type    = "shell"
+command = "bash ~/.config/herdr/move_pane_to_tab.sh 2"
+
+[[keys.command]]
+key     = "alt+shift+3"
+type    = "shell"
+command = "bash ~/.config/herdr/move_pane_to_tab.sh 3"
+
+[[keys.command]]
+key     = "alt+shift+4"
+type    = "shell"
+command = "bash ~/.config/herdr/move_pane_to_tab.sh 4"
+
+[[keys.command]]
+key     = "alt+shift+5"
+type    = "shell"
+command = "bash ~/.config/herdr/move_pane_to_tab.sh 5"
+
+[[keys.command]]
+key     = "alt+shift+6"
+type    = "shell"
+command = "bash ~/.config/herdr/move_pane_to_tab.sh 6"
+
+[[keys.command]]
+key     = "alt+shift+7"
+type    = "shell"
+command = "bash ~/.config/herdr/move_pane_to_tab.sh 7"
+
+[[keys.command]]
+key     = "alt+shift+8"
+type    = "shell"
+command = "bash ~/.config/herdr/move_pane_to_tab.sh 8"
+
+[[keys.command]]
+key     = "alt+shift+9"
+type    = "shell"
+command = "bash ~/.config/herdr/move_pane_to_tab.sh 9"

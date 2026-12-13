@@ -77,3 +77,5 @@ karabiner/**/.DS_Store
 !herdr/
 herdr/*
 !herdr/config.toml
+!herdr/fzf_panes.sh
+!herdr/move_pane_to_tab.sh
