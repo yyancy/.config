@@ -28,28 +28,71 @@ resize_pane_down  = "prefix+shift+j"
 resize_pane_up    = "prefix+shift+k"
 resize_pane_right = "prefix+shift+l"
 
-# --- splits: minus = top/bottom, v = side-by-side (tmux -  and |) ---
+# --- splits: minus = top/bottom, shift+backslash (|) = side-by-side ---
 split_horizontal = "prefix+minus"
-split_vertical   = "prefix+v"
+split_vertical   = "prefix+shift+backslash"
 
-# --- tab switching (tmux: windows) ---
-previous_tab = "prefix+ctrl+h"
-next_tab     = "prefix+ctrl+l"
-
-# --- workspace / session ---
+# --- tab / workspace navigation ---
+previous_tab     = "prefix+ctrl+h"
+next_tab         = "prefix+ctrl+l"
 workspace_picker = "prefix+s"
 new_workspace    = "prefix+ctrl+c"
 goto             = "prefix+ctrl+f"
-
-# --- tilish: alt+1..9 switch / create tab directly ---
-switch_tab = "alt+1..9"
 
 # --- misc ---
 zoom            = "prefix+z"
 close_pane      = "prefix+x"
 edit_scrollback = "prefix+e"
 
-# --- alt+hjkl: direct pane focus (tilish/vim-tmux-navigator style) ---
+# ---- [[keys.command]] entries follow (must come after all named bindings) ----
+
+# alt+1..9: switch to tab N if exists, create if not (tilish bind_switch)
+[[keys.command]]
+key     = "alt+1"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_or_create_tab.sh 1"
+
+[[keys.command]]
+key     = "alt+2"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_or_create_tab.sh 2"
+
+[[keys.command]]
+key     = "alt+3"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_or_create_tab.sh 3"
+
+[[keys.command]]
+key     = "alt+4"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_or_create_tab.sh 4"
+
+[[keys.command]]
+key     = "alt+5"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_or_create_tab.sh 5"
+
+[[keys.command]]
+key     = "alt+6"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_or_create_tab.sh 6"
+
+[[keys.command]]
+key     = "alt+7"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_or_create_tab.sh 7"
+
+[[keys.command]]
+key     = "alt+8"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_or_create_tab.sh 8"
+
+[[keys.command]]
+key     = "alt+9"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_or_create_tab.sh 9"
+
+# alt+hjkl: direct pane focus (vim-tmux-navigator style)
 [[keys.command]]
 key     = "alt+h"
 type    = "shell"
