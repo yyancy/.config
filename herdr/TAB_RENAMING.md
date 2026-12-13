@@ -6,16 +6,12 @@ Event-driven tab renaming for herdr. Displays tab format: `1 .config`, `2 claude
 
 ### 核心文件
 
-1. **`auto_rename_tabs_event_driven.sh`** — 主要脚本（推荐使用）
+1. **`auto_rename_tabs_event_driven.sh`** — 主要脚本（唯一推荐版本）
    - 基于 herdr 的 socket API 事件订阅
    - 只在实际状态变化时更新（零轮询）
    - 显示格式：`tab_number [process] [directory]`
 
-2. **`auto_rename_tabs.sh`** — 轮询版本（备选）
-   - 每2秒检查一次
-   - CPU占用较高，不推荐
-
-3. **`fish/conf.d/30-tool.fish`** — 自动启动
+2. **`fish/conf.d/30-tool.fish`** — 自动启动
    - fish shell 初始化时启动事件驱动脚本
 
 ### 工作原理
@@ -192,7 +188,7 @@ bash ~/.config/herdr/auto_rename_tabs_event_driven.sh
 pkill -f 'auto_rename_tabs.*event'
 
 # 2. 移除文件
-rm ~/.config/herdr/auto_rename_tabs*.sh
+rm ~/.config/herdr/auto_rename_tabs_event_driven.sh
 rm ~/.config/fish/conf.d/35-herdr.fish  # 如果创建过
 
 # 3. 如果使用 systemd
