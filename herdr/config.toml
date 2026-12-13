@@ -38,7 +38,7 @@ next_tab          = "prefix+ctrl+l"
 workspace_picker  = "prefix+s"
 new_workspace     = "prefix+ctrl+c"
 goto              = "prefix+ctrl+f"
-switch_workspace  = "prefix+shift+1..9"
+switch_workspace = ""
 previous_workspace = "prefix+["
 next_workspace    = "prefix+]"
 
@@ -178,8 +178,54 @@ key     = "alt+shift+9"
 type    = "shell"
 command = "bash ~/.config/herdr/move_pane_to_tab.sh 9"
 
-# prefix+shift+a: toggle between two most recent workspaces (tmux switch-client -l)
+# prefix+backtick: toggle between last two workspaces (tmux switch-client -l)
 [[keys.command]]
-key     = "prefix+shift+a"
+key     = "prefix+backtick"
 type    = "shell"
 command = "bash ~/.config/herdr/last_workspace.sh"
+
+# prefix+ctrl+1..9: switch to workspace N (direct indexing — more reliable than prefix+shift+1..9)
+[[keys.command]]
+key     = "prefix+ctrl+1"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_workspace.sh 1"
+
+[[keys.command]]
+key     = "prefix+ctrl+2"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_workspace.sh 2"
+
+[[keys.command]]
+key     = "prefix+ctrl+3"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_workspace.sh 3"
+
+[[keys.command]]
+key     = "prefix+ctrl+4"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_workspace.sh 4"
+
+[[keys.command]]
+key     = "prefix+ctrl+5"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_workspace.sh 5"
+
+[[keys.command]]
+key     = "prefix+ctrl+6"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_workspace.sh 6"
+
+[[keys.command]]
+key     = "prefix+ctrl+7"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_workspace.sh 7"
+
+[[keys.command]]
+key     = "prefix+ctrl+8"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_workspace.sh 8"
+
+[[keys.command]]
+key     = "prefix+ctrl+9"
+type    = "shell"
+command = "bash ~/.config/herdr/switch_workspace.sh 9"
