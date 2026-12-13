@@ -11,7 +11,6 @@ atuin init fish | source
 
 # Herdr auto-rename tabs (event-driven daemon)
 if type -q herdr
-    if test -f ~/.config/shell/core/herdr_auto_rename.sh
-        source ~/.config/shell/core/herdr_auto_rename.sh
-    end
+    pgrep -f 'bash.*auto_rename_tabs.*event' >/dev/null 2>&1
+    or bash ~/.config/herdr/auto_rename_tabs_event_driven.sh >/dev/null 2>&1 &
 end

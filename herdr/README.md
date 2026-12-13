@@ -216,9 +216,8 @@ height = "80%"
 **Fish** — Auto-sourced from `fish/conf.d/30-tool.fish`:
 ```fish
 if type -q herdr
-    if test -f ~/.config/shell/core/herdr_auto_rename.sh
-        source ~/.config/shell/core/herdr_auto_rename.sh
-    end
+    pgrep -f 'bash.*auto_rename_tabs.*event' >/dev/null 2>&1
+    or bash ~/.config/herdr/auto_rename_tabs_event_driven.sh >/dev/null 2>&1 &
 end
 ```
 
@@ -229,7 +228,7 @@ if [ -f "$HOME/.config/shell/core/herdr_auto_rename.sh" ]; then
 fi
 ```
 
-Both source the central `shell/core/herdr_auto_rename.sh` module.
+Both integrate the daemon startup directly in the shell init. Fish uses native fish syntax; zsh/bash source the central `shell/core/herdr_auto_rename.sh` module.
 
 ## File Structure
 
