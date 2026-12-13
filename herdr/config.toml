@@ -6,6 +6,12 @@ name = "dracula"
 [ui]
 prompt_new_tab_name = false
 
+# Right side of tab bar: workspace label + focused pane cwd
+[[ui.tab_bar_right]]
+type = "command"
+command = "bash ~/.config/herdr/tab_bar_status.sh"
+timeout_seconds =5
+
 [ui.toast]
 delivery = "system"
 
