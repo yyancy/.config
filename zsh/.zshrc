@@ -38,4 +38,9 @@ if [ -f "$HOME/.config/shell/config.zsh" ]; then
   . "$HOME/.config/shell/config.zsh"
 fi
 
+# Herdr auto-rename tabs
+if [ -f "$HOME/.config/shell/core/herdr_auto_rename.sh" ]; then
+  . "$HOME/.config/shell/core/herdr_auto_rename.sh"
+fi
+
 [[ -f "${ZDOTDIR:-$HOME/.config/zsh}/zshrc.local" ]] && source "${ZDOTDIR:-$HOME/.config/zsh}/zshrc.local"

@@ -11,8 +11,17 @@ Event-driven tab renaming for herdr. Displays tab format: `1 .config`, `2 claude
    - 只在实际状态变化时更新（零轮询）
    - 显示格式：`tab_number [process] [directory]`
 
-2. **`fish/conf.d/30-tool.fish`** — 自动启动
-   - fish shell 初始化时启动事件驱动脚本
+2. **`setup_herdr_tab_renaming.sh`** — 通用安装脚本
+   - 自动检测 fish 或 zsh
+   - 自动设置相应的 shell 配置
+   - 可选 systemd 服务
+
+3. **`shell/core/herdr_auto_rename.sh`** — POSIX 兼容启动脚本
+   - 被 zsh 和 fish 配置调用
+   - 可用于其他 POSIX shell
+
+4. **`fish/conf.d/30-tool.fish`** 和 **`zsh/.zshrc`** — Shell 初始化
+   - 在 shell 启动时加载上述脚本
 
 ### 工作原理
 
@@ -50,17 +59,18 @@ git clone git@github.com:yyancy/.config.git ~/.config
 # 确保 herdr 已安装
 herdr --version
 
-# 启动 fish shell 或手动启动脚本
+# 启动 fish 或 zsh shell
 fish
-# 或手动启动:
-bash ~/.config/herdr/auto_rename_tabs_event_driven.sh &
+# 或
+zsh
+# 自动启用（无需手动操作）
 ```
 
 **条件**：需要安装以下依赖
 - `herdr` — 终端多路复用器
 - `socat` — socket 工具
 - `jq` — JSON 处理
-- `fish` shell（或修改启动脚本使用其他shell）
+- `fish` 或 `zsh` shell
 
 ### 方案2：只迁移脚本部分
 
@@ -68,24 +78,47 @@ bash ~/.config/herdr/auto_rename_tabs_event_driven.sh &
 
 ```bash
 # 1. 复制脚本
-mkdir -p ~/.config/herdr
+mkdir -p ~/.config/herdr ~/.config/shell/core
 cp /source/herdr/auto_rename_tabs_event_driven.sh ~/.config/herdr/
+cp /source/shell/core/herdr_auto_rename.sh ~/.config/shell/core/
 chmod +x ~/.config/herdr/auto_rename_tabs_event_driven.sh
 
 # 2. 添加到 fish 初始化（如果使用 fish）
 mkdir -p ~/.config/fish/conf.d
-
-# 追加到现有的 30-tool.fish 或创建新文件
 cat >> ~/.config/fish/conf.d/35-herdr.fish <<'EOF'
-# Start herdr auto-rename tabs daemon
+# Herdr auto-rename tabs (event-driven daemon)
 if type -q herdr
-    pgrep -f 'bash.*auto_rename_tabs.*event' >/dev/null 2>&1 || \
-        bash ~/.config/herdr/auto_rename_tabs_event_driven.sh >/dev/null 2>&1 &
+    if test -f ~/.config/shell/core/herdr_auto_rename.sh
+        source ~/.config/shell/core/herdr_auto_rename.sh
+    end
 end
 EOF
 
-# 3. 或者手动启动
+# 3. 添加到 zsh 初始化（如果使用 zsh）
+# 在 ~/.zshrc 末尾添加：
+cat >> ~/.zshrc <<'EOF'
+
+# Herdr auto-rename tabs
+if [ -f "$HOME/.config/shell/core/herdr_auto_rename.sh" ]; then
+  . "$HOME/.config/shell/core/herdr_auto_rename.sh"
+fi
+EOF
+
+# 4. 或者手动启动
 bash ~/.config/herdr/auto_rename_tabs_event_driven.sh &
+```
+
+### 方案2b：使用自动安装脚本
+
+```bash
+# 复制安装脚本
+mkdir -p ~/.config/herdr ~/.config/shell/core
+scp user@oldhost:~/.config/herdr/{auto_rename_tabs_event_driven.sh,setup_herdr_tab_renaming.sh} ~/.config/herdr/
+cp ~/.config/herdr/setup_herdr_tab_renaming.sh .
+
+# 运行安装脚本（交互式）
+bash ./setup_herdr_tab_renaming.sh
+# 自动检测 fish/zsh，询问配置选项
 ```
 
 ### 方案3：使用 systemd 用户服务（Linux）
@@ -93,7 +126,7 @@ bash ~/.config/herdr/auto_rename_tabs_event_driven.sh &
 ```bash
 # 1. 复制脚本
 mkdir -p ~/.config/herdr
-cp auto_rename_tabs_event_driven.sh ~/.config/herdr/
+cp /source/herdr/auto_rename_tabs_event_driven.sh ~/.config/herdr/
 chmod +x ~/.config/herdr/auto_rename_tabs_event_driven.sh
 
 # 2. 创建 systemd 用户服务
