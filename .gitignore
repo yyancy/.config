@@ -80,3 +80,4 @@ herdr/*
 !herdr/fzf_panes.sh
 !herdr/move_pane_to_tab.sh
 !herdr/switch_or_create_tab.sh
+!herdr/last_workspace.sh

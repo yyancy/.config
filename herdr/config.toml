@@ -33,11 +33,14 @@ split_horizontal = "prefix+minus"
 split_vertical   = "prefix+shift+backslash"
 
 # --- tab / workspace navigation ---
-previous_tab     = "prefix+ctrl+h"
-next_tab         = "prefix+ctrl+l"
-workspace_picker = "prefix+s"
-new_workspace    = "prefix+ctrl+c"
-goto             = "prefix+ctrl+f"
+previous_tab      = "prefix+ctrl+h"
+next_tab          = "prefix+ctrl+l"
+workspace_picker  = "prefix+s"
+new_workspace     = "prefix+ctrl+c"
+goto              = "prefix+ctrl+f"
+switch_workspace  = "prefix+shift+1..9"
+previous_workspace = "prefix+["
+next_workspace    = "prefix+]"
 
 # --- misc ---
 zoom            = "prefix+z"
@@ -174,3 +177,9 @@ command = "bash ~/.config/herdr/move_pane_to_tab.sh 8"
 key     = "alt+shift+9"
 type    = "shell"
 command = "bash ~/.config/herdr/move_pane_to_tab.sh 9"
+
+# prefix+shift+a: toggle between two most recent workspaces (tmux switch-client -l)
+[[keys.command]]
+key     = "prefix+shift+a"
+type    = "shell"
+command = "bash ~/.config/herdr/last_workspace.sh"
