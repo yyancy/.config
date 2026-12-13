@@ -77,7 +77,7 @@ karabiner/**/.DS_Store
 !herdr/
 herdr/*
 !herdr/config.toml
-# Track all scripts and docs, ignore runtime state files
+# Track all scripts, docs, and README, ignore runtime state files
 !herdr/*.sh
 !herdr/*.md
 herdr/*.log
