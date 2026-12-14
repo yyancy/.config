@@ -126,8 +126,9 @@ Tabs automatically display: `number process directory`
 
 **How it works:**
 - Event-driven (not polling)
-- Subscribes to: `tab.focused`, `tab.created`, `pane.focused`, `pane.updated`, `pane.agent_status_changed`
+- Subscribes to: `tab.focused`, `tab.created`, `pane.focused`, `pane.updated`, `pane.created`
 - Updates only on actual state changes
+- Reconnects automatically if the herdr server restarts
 - Zero CPU overhead
 
 See [`TAB_RENAMING.md`](./TAB_RENAMING.md) for complete documentation.
@@ -416,7 +417,12 @@ bash ~/.config/herdr/auto_rename_tabs_event_driven.sh &
 # Check herdr socket exists
 ls -l ~/.config/herdr/herdr.sock
 
-# View daemon logs
+# Trace what the daemon receives (events and renames)
+pkill -f 'auto_rename_tabs.*event'
+HERDR_RENAME_LOG=/tmp/herdr-rename.log bash ~/.config/herdr/auto_rename_tabs_event_driven.sh &
+tail -f /tmp/herdr-rename.log
+
+# View herdr server logs
 tail -f ~/.config/herdr/herdr-server.log
 ```
 

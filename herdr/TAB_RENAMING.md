@@ -41,8 +41,8 @@ Event-driven tab renaming for herdr. Displays tab format: `1 .config`, `2 claude
 │    - tab.created      (新建tab)                       │
 │    - pane.focused     (切换pane)                      │
 │    - pane.updated     (pane内容改变)                  │
-│    - pane.agent_status_changed (agent状态改变)       │
-│ 3. 长连接: 监听 herdr socket 事件流                   │
+│    - pane.created     (新建pane)                        │
+│ 3. 长连接: 监听 herdr socket 事件流(断开后自动重连)     │
 │ 4. 响应:   收到事件→读取tab/pane信息→更新tab标签     │
 └─────────────────────────────────────────────────────┘
 ```
