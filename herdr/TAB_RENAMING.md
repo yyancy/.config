@@ -9,7 +9,7 @@ Event-driven tab renaming for herdr. Displays tab format: `1 .config`, `2 claude
 1. **`auto_rename_tabs_event_driven.sh`** — 主要脚本（唯一推荐版本）
    - 基于 herdr 的 socket API 事件订阅
    - 只在实际状态变化时更新（零轮询）
-   - 显示格式：`tab_number [process] [directory]`
+   - 显示格式：`tab_number [process] [directory]`（编号固定，不随其他 tab 关闭或移动而改变）
 
 2. **`setup_herdr_tab_renaming.sh`** — 通用安装脚本
    - 自动检测 fish 或 zsh
@@ -39,6 +39,8 @@ Event-driven tab renaming for herdr. Displays tab format: `1 .config`, `2 claude
 │ 2. 订阅事件:                                          │
 │    - tab.focused      (切换tab)                       │
 │    - tab.created      (新建tab)                       │
+│    - tab.closed       (关闭tab后刷新标签)              │
+│    - tab.moved        (移动tab后刷新标签)              │
 │    - pane.focused     (切换pane)                      │
 │    - pane.updated     (pane内容改变)                  │
 │    - pane.created     (新建pane)                        │

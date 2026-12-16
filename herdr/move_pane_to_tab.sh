@@ -24,15 +24,24 @@ fi
 
 [ -z "$WS_ID" ] || [ -z "$PANE_ID" ] && exit 0
 
-TAB_ID=$(herdr tab list --workspace "$WS_ID" \
-    | jq -r --argjson n "$N" \
-        '.result.tabs[] | select(.number == $n) | .tab_id' \
-    2>/dev/null || true)
+# Match Alt+N's stable logical numbers stored in the tab label prefix.
+TAB_LIST=$(herdr tab list --workspace "$WS_ID")
+TAB_ID=$(jq -r --argjson n "$N" \
+    '.result.tabs[] | select((((.label | split(" ")[0] | tonumber?) // .number) == $n)) | .tab_id' \
+    <<<"$TAB_LIST" | head -1)
 
 if [ -n "$TAB_ID" ]; then
-    herdr pane move "$PANE_ID" --tab "$TAB_ID" --focus
+    herdr pane move "$PANE_ID" --tab "$TAB_ID" --split right --focus
 else
-    NEW_TAB=$(herdr tab create --workspace "$WS_ID" \
+    INSERT_INDEX=$(jq -r --argjson n "$N" \
+        '[.result.tabs[] | select((((.label | split(" ")[0] | tonumber?) // .number) < $n))] | length' \
+        <<<"$TAB_LIST")
+    NEW_TAB=$(herdr tab create --workspace "$WS_ID" --label "$N" \
         | jq -r '.result.tab.tab_id')
-    herdr pane move "$PANE_ID" --tab "$NEW_TAB" --focus
+    MOVE_REQUEST=$(jq -nc --arg tab "$NEW_TAB" --argjson index "$INSERT_INDEX" \
+        '{id: "move", method: "tab.move", params: {tab_id: $tab, insert_index: $index}}')
+    printf '%s\n' "$MOVE_REQUEST" \
+        | socat - UNIX-CONNECT:"${HERDR_SOCKET_PATH:-$HOME/.config/herdr/herdr.sock}" \
+        | jq -e '.result.type == "tab_list"' >/dev/null
+    herdr pane move "$PANE_ID" --tab "$NEW_TAB" --split right --focus
 fi

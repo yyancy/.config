@@ -117,7 +117,7 @@ sudo apt install herdr socat jq
 
 ### Tab Auto-Renaming
 
-Tabs automatically display: `number process directory`
+Tabs automatically display: `number process directory` (numbers stay fixed when other tabs close or move)
 
 **Examples:**
 - `1 .config` — inactive tab in .config directory
@@ -126,7 +126,7 @@ Tabs automatically display: `number process directory`
 
 **How it works:**
 - Event-driven (not polling)
-- Subscribes to: `tab.focused`, `tab.created`, `pane.focused`, `pane.updated`, `pane.created`
+- Subscribes to: `tab.focused`, `tab.created`, `tab.closed`, `tab.moved`, `pane.focused`, `pane.updated`, `pane.created`
 - Updates only on actual state changes
 - Reconnects automatically if the herdr server restarts
 - Zero CPU overhead

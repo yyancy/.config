@@ -11,7 +11,7 @@ LOG_PATH="${HERDR_RENAME_LOG:-}"
 # Must match the socket API schema (`herdr api schema --json`): the server
 # rejects the whole request and drops the connection if any entry is invalid,
 # e.g. a subscription that needs extra fields such as pane.agent_status_changed.
-SUBSCRIBE_REQUEST='{"id":"sub","method":"events.subscribe","params":{"subscriptions":[{"type":"tab.focused"},{"type":"tab.created"},{"type":"pane.focused"},{"type":"pane.updated"},{"type":"pane.created"}]}}'
+SUBSCRIBE_REQUEST='{"id":"sub","method":"events.subscribe","params":{"subscriptions":[{"type":"tab.focused"},{"type":"tab.created"},{"type":"tab.closed"},{"type":"tab.moved"},{"type":"pane.focused"},{"type":"pane.updated"},{"type":"pane.created"}]}}'
 
 log() {
     [ -z "$LOG_PATH" ] || printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >>"$LOG_PATH"
@@ -92,7 +92,8 @@ event_tab_id() {
 }
 
 rename_all() {
-    herdr tab list 2>/dev/null | jq -r '.result.tabs[] | "\(.tab_id) \(.number)"' 2>/dev/null | \
+    # Preserve the logical number in the label; other tabs must not renumber it.
+    herdr tab list 2>/dev/null | jq -r '.result.tabs[] | "\(.tab_id) \(((.label | split(" ")[0] | tonumber?) // .number))"' 2>/dev/null | \
         while read -r tab_id tab_number; do
             rename_tab "$tab_id" "$tab_number"
         done
@@ -102,7 +103,7 @@ rename_all() {
 # The read loop runs in the main shell (not a pipeline subshell) so that no
 # part of this daemon outlives it if it is killed.
 listen() {
-    local line tab_id tab_number
+    local line event_type tab_id tab_number
     # ignoreeof: keep the subscription open after the single request line
     # reaches EOF; socat exits by itself once the server closes the socket.
     while IFS= read -r line; do
@@ -110,12 +111,20 @@ listen() {
             *'"error"'*) log "subscribe rejected: $line" ;;
         esac
 
+        event_type=$(jq -r '.event // empty' <<<"$line" 2>/dev/null)
+        if [ "$event_type" = "tab_closed" ] || [ "$event_type" = "tab_moved" ]; then
+            # Refresh metadata while preserving every tab's logical number.
+            rename_all
+            log "event $event_type -> renamed all tabs"
+            continue
+        fi
+
         tab_id=$(event_tab_id "$line") || continue
-        tab_number=$(herdr tab list 2>/dev/null | jq -r --arg tab "$tab_id" '.result.tabs[] | select(.tab_id == $tab) | .number' 2>/dev/null | head -1)
+        tab_number=$(herdr tab list 2>/dev/null | jq -r --arg tab "$tab_id" '.result.tabs[] | select(.tab_id == $tab) | (((.label | split(" ")[0] | tonumber?) // .number))' 2>/dev/null | head -1)
         [ -n "$tab_number" ] || continue
 
         rename_tab "$tab_id" "$tab_number"
-        log "event $(jq -r '.event // "?"' <<<"$line" 2>/dev/null) -> tab $tab_id"
+        log "event $event_type -> tab $tab_id"
     done < <(printf '%s\n' "$SUBSCRIBE_REQUEST" | exec socat STDIO,ignoreeof UNIX-CONNECT:"$SOCKET_PATH" 2>/dev/null)
 
     log "event stream closed"
