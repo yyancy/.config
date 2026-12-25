@@ -1,20 +1,45 @@
-# A TOML linter such as https://taplo.tamasfe.dev/ can use this schema to validate your config.
-# If you encounter any issues, please make an issue at https://github.com/yazi-rs/schemas.
-# "$schema" = "https://yazi-rs.github.io/schemas/keymap.json"
+#:schema https://yazi-rs.github.io/schemas/keymap.json
+#
+# Yazi 26.9：只写与默认键位不同的部分，其余（hjkl、gg/G、y/x、cc/cd/cf、
+# s/S、z/Z、1-9、tt 等）沿用默认值。按 ~ 查看全部按键。
+#
+# Space 只做 Leader（不再勾选），勾选改用 Tab；按键说明会出现在 which 提示里。
 
-# [[input.prepend_keymap]]
-# on   = "<Esc>"
-# run  = "close"
-# desc = "Cancel input"
 [mgr]
 prepend_keymap = [
-{on="y" , run = ['''
-    shell 'echo "$@" | xclip -i -selection clipboard -t text/uri-list' --confirm
-    ''', "yank"]},
-{ on   = "<Enter>", run  = "plugin smart-enter", desc = "Enter the child directory, or open the file" },
-{ on   = "p", run  = "plugin smart-paste", desc = "Paste into the hovered directory or CWD" },
-{ on  = [ "T" ], run  = "shell 'tmux new-window' --interactive", desc  = "Open tmux from current directory" },
-{ on  = [ "g","g" ], run  = "shell lazygit --block --confirm", desc  = "Open lazygit from current directory" },
-{ on = "2", run = "tab_switch 1", desc = "Switch to the second tab" },
-]
+  # ---- Leader：Space ----
+  { on = "<Space>", run = "noop" },
 
+  # 查找：f = find
+  { on = [ "<Space>", "f", "f" ], run = "plugin fzf", desc = "查找文件/目录 (fzf)" },
+  { on = [ "<Space>", "f", "z" ], run = "plugin zoxide", desc = "跳转到常用目录 (zoxide)" },
+  { on = [ "<Space>", "f", "r" ], run = "shell 'open -R %h' --confirm", desc = "在 Finder 中定位" },
+
+  # 搜索：s = search
+  { on = [ "<Space>", "s", "g" ], run = "search --via=rg", desc = "全文搜索 (rg)" },
+
+  # Git
+  { on = [ "<Space>", "g", "r" ], run = '''shell 'root="$(git rev-parse --show-toplevel 2>/dev/null)" && [ -n "$root" ] && ya emit cd "$root"' --confirm''', desc = "跳到 Git 根目录" },
+  { on = [ "<Space>", "g", "s" ], run = "plugin vcs-files", desc = "只看 Git 变更文件" },
+  { on = [ "<Space>", "g", "g" ], run = "shell lazygit --block --confirm", desc = "Lazygit" },
+
+  # 标签页：对应 Neovim 里的 <leader>h / <leader>l
+  { on = [ "<Space>", "h" ], run = "tab_switch -1 --relative", desc = "上一个标签页" },
+  { on = [ "<Space>", "l" ], run = "tab_switch 1 --relative", desc = "下一个标签页" },
+
+  # 编辑、预览、详情
+  { on = [ "<Space>", "e" ], run = '''shell '${EDITOR:-nvim} %s' --block''', desc = "用 nvim 编辑" },
+  { on = [ "<Space>", "w", "m" ], run = "plugin toggle-pane max-preview", desc = "最大化/还原预览" },
+  { on = [ "<Space>", "w", "p" ], run = "plugin toggle-pane min-preview", desc = "隐藏/显示预览" },
+  { on = [ "<Space>", "i" ], run = "spot", desc = "文件详情" },
+  { on = [ "<Space>", "q" ], run = "shell 'qlmanage -p %s >/dev/null 2>&1' --orphan", desc = "Quick Look 预览" },
+
+  # ---- 单键 ----
+  { on = "f", run = "plugin jump-to-char", desc = "跳到指定首字母的文件" },
+  { on = "F", run = "filter --smart", desc = "过滤当前列表" },
+  { on = "<Tab>", run = [ "toggle", "arrow 1" ], desc = "勾选并下移" },
+  { on = "<Enter>", run = "plugin smart-enter", desc = "进入目录，或打开文件" },
+  { on = "p", run = "paste", desc = "粘贴到当前目录" },
+  { on = "P", run = "plugin smart-paste", desc = "粘贴到光标所指目录（否则当前目录）" },
+  { on = "T", run = "shell 'tmux new-window' --interactive", desc = "在 tmux 新窗口打开当前目录" },
+]

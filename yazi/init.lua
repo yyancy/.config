@@ -1,3 +1,9 @@
+-- Git 状态标记（需配合 yazi.toml 里的 git fetcher）
+require("git"):setup {
+	-- 状态标记在行模式列中的显示顺序
+	order = 1500,
+}
+
 function Status:name()
 	local h = self._tab.current.hovered
 	if not h then
