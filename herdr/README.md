@@ -86,6 +86,7 @@ sudo apt install herdr socat jq
 | `prefix+l` | Focus right pane | Frees up `prefix+l` for last_pane |
 | `prefix+right` | Focus right pane | Arrow key alternative |
 | `alt+h/j/k/l` | Focus pane | Direct vim-tmux-navigator style |
+| `ctrl+h/j/k/l` | Focus pane | Direct, Ctrl variant |
 | `prefix+l` | Last focused pane | Toggle between two panes |
 
 ### Pane Operations

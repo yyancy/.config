@@ -11,6 +11,7 @@
 | `prefix+ctrl+h` / `l` | Previous / next tab |
 | `alt+1-9` | Switch/create tab 1-9 |
 | `alt+h/j/k/l` | Focus pane (left/down/up/right) |
+| `ctrl+h/j/k/l` | Focus pane (left/down/up/right) |
 | `prefix+-` | Split horizontal (top/bottom) |
 | `prefix+shift+\` | Split vertical (left/right) |
 | `prefix+z` | Zoom pane |
@@ -42,6 +43,7 @@
 | Shortcut | Action |
 |----------|--------|
 | `alt+h/j/k/l` | Focus pane (vim-style) |
+| `ctrl+h/j/k/l` | Focus pane (vim-style) |
 | `prefix+h/j/k/l` | Focus pane (vim-style) |
 | `prefix+right` | Focus right pane |
 | `prefix+l` | Focus last pane |
