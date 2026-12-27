@@ -15,7 +15,7 @@
 | `ctrl+h/j/k/l` | Focus pane (left/down/up/right); passed to vim/fzf |
 | `prefix+-` | Split horizontal (top/bottom) |
 | `prefix+\|` | Split vertical (left/right) |
-| `prefix+z` | Zoom pane |
+| `alt+z` / `prefix+z` | Zoom pane (toggle) |
 | `prefix+x` | Close pane |
 
 ## Workspaces
@@ -51,7 +51,7 @@
 | `prefix+-` | Split horizontal |
 | `prefix+\|` | Split vertical |
 | `prefix+shift+h/j/k/l` | Resize pane |
-| `prefix+z` | Zoom / unzoom |
+| `alt+z` / `prefix+z` | Zoom / unzoom |
 | `prefix+x` | Close pane |
 | `prefix+e` | Edit scrollback |
 

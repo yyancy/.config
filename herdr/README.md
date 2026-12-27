@@ -99,7 +99,7 @@ sudo apt install herdr socat jq
 | `prefix+shift+j` | Resize down | Direct resize, no mode entry |
 | `prefix+shift+k` | Resize up | Direct resize, no mode entry |
 | `prefix+shift+l` | Resize right | Direct resize, no mode entry |
-| `prefix+z` | Zoom pane | Toggle maximize |
+| `alt+z` / `prefix+z` | Zoom pane | Toggle maximize |
 | `prefix+x` | Close pane | Confirm not needed |
 | `prefix+e` | Edit scrollback | Open in $EDITOR |
 

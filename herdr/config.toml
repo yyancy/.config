@@ -7,7 +7,10 @@ name = "dracula"
 prompt_new_tab_name = false
 host_cursor = "native"
 
-# Right side of tab bar: workspace label + focused pane cwd
+# Right side of tab bar: ZOOM pill while a pane is maximized, then workspace label + focused pane cwd
+[[ui.tab_bar_right]]
+type = "zoom"
+
 [[ui.tab_bar_right]]
 type = "command"
 command = "bash ~/.config/herdr/tab_bar_status.sh"
@@ -50,7 +53,7 @@ previous_workspace = "prefix+["
 next_workspace    = "prefix+]"
 
 # --- misc ---
-zoom            = "prefix+z"
+zoom            = ["prefix+z", "alt+z"]
 close_pane      = "prefix+x"
 edit_scrollback = "prefix+e"
 
