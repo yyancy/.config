@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Event-driven tab renaming - responds to actual changes only
+# Also records the tab focus history used by last_tab.sh
 # More efficient than polling (like tmux does)
 #
 # Debugging: set HERDR_RENAME_LOG to a file path to trace events and renames.
@@ -7,6 +8,7 @@ set -uo pipefail
 
 SOCKET_PATH="${HERDR_SOCKET_PATH:-$HOME/.config/herdr/herdr.sock}"
 LOG_PATH="${HERDR_RENAME_LOG:-}"
+HISTORY_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/herdr/last_tab/${SOCKET_PATH//\//_}"
 
 # Must match the socket API schema (`herdr api schema --json`): the server
 # rejects the whole request and drops the connection if any entry is invalid,
@@ -15,6 +17,22 @@ SUBSCRIBE_REQUEST='{"id":"sub","method":"events.subscribe","params":{"subscripti
 
 log() {
     [ -z "$LOG_PATH" ] || printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >>"$LOG_PATH"
+}
+
+# record_focus <workspace_id> <tab_id>: line1 = current tab, line2 = previous tab
+record_focus() {
+    local file="$HISTORY_DIR/$1" current="" previous=""
+    [ -f "$file" ] && { read -r current; read -r previous; } <"$file"
+    [ "$2" = "$current" ] && return 0
+    mkdir -p "$HISTORY_DIR" && printf '%s\n%s\n' "$2" "$current" >"$file"
+}
+
+# Remember each workspace's active tab, so the first switch can already be undone
+seed_history() {
+    herdr workspace list 2>/dev/null | jq -r '.result.workspaces[] | "\(.workspace_id) \(.active_tab_id)"' 2>/dev/null |
+        while read -r ws tab_id; do
+            record_focus "$ws" "$tab_id"
+        done
 }
 
 get_foreground_process() {
@@ -104,8 +122,8 @@ rename_all() {
 # part of this daemon outlives it if it is killed.
 listen() {
     local line event_type tab_id tab_number
-    # ignoreeof: keep the subscription open after the single request line
-    # reaches EOF; socat exits by itself once the server closes the socket.
+    # nc keeps reading after the request line reaches EOF, and exits by itself
+    # once the server closes the socket.
     while IFS= read -r line; do
         case "$line" in
             *'"error"'*) log "subscribe rejected: $line" ;;
@@ -119,13 +137,17 @@ listen() {
             continue
         fi
 
+        if [ "$event_type" = "tab_focused" ]; then
+            record_focus "$(jq -r '.data.workspace_id' <<<"$line")" "$(jq -r '.data.tab_id' <<<"$line")"
+        fi
+
         tab_id=$(event_tab_id "$line") || continue
         tab_number=$(herdr tab list 2>/dev/null | jq -r --arg tab "$tab_id" '.result.tabs[] | select(.tab_id == $tab) | (((.label | split(" ")[0] | tonumber?) // .number))' 2>/dev/null | head -1)
         [ -n "$tab_number" ] || continue
 
         rename_tab "$tab_id" "$tab_number"
         log "event $event_type -> tab $tab_id"
-    done < <(printf '%s\n' "$SUBSCRIBE_REQUEST" | exec socat STDIO,ignoreeof UNIX-CONNECT:"$SOCKET_PATH" 2>/dev/null)
+    done < <(printf '%s\n' "$SUBSCRIBE_REQUEST" | exec nc -U "$SOCKET_PATH" 2>/dev/null)
 
     log "event stream closed"
 }
@@ -137,6 +159,7 @@ main() {
     # Listen to socket events (like tmux, respond only to changes).
     # Reconnect when the stream drops, e.g. after a herdr server restart.
     while true; do
+        seed_history
         listen
         sleep 2
     done

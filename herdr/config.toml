@@ -35,9 +35,9 @@ resize_pane_down  = "prefix+shift+j"
 resize_pane_up    = "prefix+shift+k"
 resize_pane_right = "prefix+shift+l"
 
-# --- splits: minus = top/bottom, shift+backslash (|) = side-by-side ---
+# --- splits: minus = top/bottom, | = side-by-side (legacy terminals send "|", not shift+backslash) ---
 split_horizontal = "prefix+minus"
-split_vertical   = "prefix+shift+backslash"
+split_vertical   = ["prefix+|", "prefix+shift+backslash"]
 
 # --- tab / workspace navigation ---
 previous_tab      = "prefix+ctrl+h"
@@ -106,43 +106,43 @@ command = "bash ~/.config/herdr/switch_or_create_tab.sh 9"
 [[keys.command]]
 key     = "alt+h"
 type    = "shell"
-command = "herdr pane focus --direction left --current"
+command = "bash ~/.config/herdr/navigate.sh left"
 
 [[keys.command]]
 key     = "alt+j"
 type    = "shell"
-command = "herdr pane focus --direction down --current"
+command = "bash ~/.config/herdr/navigate.sh down"
 
 [[keys.command]]
 key     = "alt+k"
 type    = "shell"
-command = "herdr pane focus --direction up --current"
+command = "bash ~/.config/herdr/navigate.sh up"
 
 [[keys.command]]
 key     = "alt+l"
 type    = "shell"
-command = "herdr pane focus --direction right --current"
+command = "bash ~/.config/herdr/navigate.sh right"
 
-# ctrl+hjkl: direct pane focus (same as alt+hjkl)
+# ctrl+hjkl: pane focus, passed through to vim/fzf (vim-tmux-navigator style)
 [[keys.command]]
 key     = "ctrl+h"
 type    = "shell"
-command = "herdr pane focus --direction left --current"
+command = "bash ~/.config/herdr/navigate.sh left h"
 
 [[keys.command]]
 key     = "ctrl+j"
 type    = "shell"
-command = "herdr pane focus --direction down --current"
+command = "bash ~/.config/herdr/navigate.sh down j"
 
 [[keys.command]]
 key     = "ctrl+k"
 type    = "shell"
-command = "herdr pane focus --direction up --current"
+command = "bash ~/.config/herdr/navigate.sh up k"
 
 [[keys.command]]
 key     = "ctrl+l"
 type    = "shell"
-command = "herdr pane focus --direction right --current"
+command = "bash ~/.config/herdr/navigate.sh right l"
 
 # --- lazygit popup ---
 [[keys.command]]
@@ -205,6 +205,12 @@ command = "bash ~/.config/herdr/move_pane_to_tab.sh 8"
 key     = "alt+shift+9"
 type    = "shell"
 command = "bash ~/.config/herdr/move_pane_to_tab.sh 9"
+
+# alt+backtick: toggle between the last two tabs (tmux last-window)
+[[keys.command]]
+key     = "alt+backtick"
+type    = "shell"
+command = "bash ~/.config/herdr/last_tab.sh"
 
 # prefix+backtick: toggle between last two workspaces (tmux switch-client -l)
 [[keys.command]]

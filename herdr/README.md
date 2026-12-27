@@ -86,7 +86,7 @@ sudo apt install herdr socat jq
 | `prefix+l` | Focus right pane | Frees up `prefix+l` for last_pane |
 | `prefix+right` | Focus right pane | Arrow key alternative |
 | `alt+h/j/k/l` | Focus pane | Direct vim-tmux-navigator style |
-| `ctrl+h/j/k/l` | Focus pane | Direct, Ctrl variant |
+| `ctrl+h/j/k/l` | Focus pane | Passed through to vim/fzf (`navigate.sh`); nvim hands over at its edge |
 | `prefix+l` | Last focused pane | Toggle between two panes |
 
 ### Pane Operations
@@ -94,7 +94,7 @@ sudo apt install herdr socat jq
 | Key | Action | Notes |
 |-----|--------|-------|
 | `prefix+minus` | Split horizontal | Top/bottom, retains cwd |
-| `prefix+shift+\` | Split vertical | Left/right, retains cwd |
+| `prefix+\|` | Split vertical | Left/right, retains cwd |
 | `prefix+shift+h` | Resize left | Direct resize, no mode entry |
 | `prefix+shift+j` | Resize down | Direct resize, no mode entry |
 | `prefix+shift+k` | Resize up | Direct resize, no mode entry |
@@ -163,6 +163,8 @@ alt+1..9  # Create if needed
 - `fzf_panes.sh` — Interactive pane selection with fzf (`prefix+ctrl+p`)
 - `switch_or_create_tab.sh` — Alt+1..9 bindings
 - `move_pane_to_tab.sh` — Move pane to other tab
+- `last_tab.sh` — Toggle between the last two tabs (``alt+` ``); history comes from the tab renaming daemon
+- `navigate.sh` — `alt/ctrl+h/j/k/l` pane focus: returns to the pane you came from; `ctrl` passes through to vim/fzf
 - `switch_workspace.sh` — Workspace quick-switch
 - `last_workspace.sh` — Toggle between workspaces
 - `tab_bar_status.sh` — Display focused pane info in tab bar
@@ -247,6 +249,7 @@ herdr/
 ├── switch_workspace.sh                 # Workspace quick-switch
 ├── last_workspace.sh                   # Workspace toggle
 ├── move_pane_to_tab.sh                 # Move pane to tab
+├── navigate.sh                         # ctrl+hjkl vim-aware pane focus
 ├── tab_bar_status.sh                   # Tab bar display formatter
 │
 └── [runtime files - not tracked]
@@ -303,7 +306,7 @@ prefix+backtick
 prefix+-
 
 # Vertical split (left/right)
-prefix+shift+\
+prefix+|
 
 # Both retain current working directory
 ```
@@ -475,7 +478,7 @@ herdr terminal attach
 ```bash
 # Create dev workspace with multiple panes
 prefix+ctrl+c              # new workspace
-prefix+shift+\             # split vertical
+prefix+|                   # split vertical
 alt+j                      # focus bottom pane
 # Now you have editor (top) + terminal (bottom)
 

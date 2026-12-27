@@ -10,10 +10,11 @@
 | `prefix+[` / `]` | Previous / next workspace |
 | `prefix+ctrl+h` / `l` | Previous / next tab |
 | `alt+1-9` | Switch/create tab 1-9 |
+| `` alt+` `` | Toggle last two tabs |
 | `alt+h/j/k/l` | Focus pane (left/down/up/right) |
-| `ctrl+h/j/k/l` | Focus pane (left/down/up/right) |
+| `ctrl+h/j/k/l` | Focus pane (left/down/up/right); passed to vim/fzf |
 | `prefix+-` | Split horizontal (top/bottom) |
-| `prefix+shift+\` | Split vertical (left/right) |
+| `prefix+\|` | Split vertical (left/right) |
 | `prefix+z` | Zoom pane |
 | `prefix+x` | Close pane |
 
@@ -43,12 +44,12 @@
 | Shortcut | Action |
 |----------|--------|
 | `alt+h/j/k/l` | Focus pane (vim-style) |
-| `ctrl+h/j/k/l` | Focus pane (vim-style) |
+| `ctrl+h/j/k/l` | Focus pane (vim-style); passed to vim/fzf |
 | `prefix+h/j/k/l` | Focus pane (vim-style) |
 | `prefix+right` | Focus right pane |
 | `prefix+l` | Focus last pane |
 | `prefix+-` | Split horizontal |
-| `prefix+shift+\` | Split vertical |
+| `prefix+\|` | Split vertical |
 | `prefix+shift+h/j/k/l` | Resize pane |
 | `prefix+z` | Zoom / unzoom |
 | `prefix+x` | Close pane |
@@ -115,7 +116,7 @@ Event-driven (not polling) → zero CPU overhead
 - **Faster nav**: Learn `alt+hjkl` for pane focus (no prefix needed)
 - **Tab jumping**: `alt+1-9` to quickly switch/create tabs
 - **Layout toggle**: `prefix+backtick` to switch between workspaces
-- **Smooth splits**: `prefix+-` / `prefix+shift+\` auto-retain cwd
+- **Smooth splits**: `prefix+-` / `prefix+\|` auto-retain cwd
 
 ## Setup
 
